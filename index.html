@@ -1,0 +1,343 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Feliz Cumpleaños</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fce4ec;
+      background-image: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+      overflow-x: hidden;
+    }
+    
+    .screen {
+      display: none;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .active {
+      display: flex;
+    }
+    
+    .password-screen {
+      flex-direction: column;
+    }
+    
+    .keypad-container {
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      border: 2px solid #f48fb1;
+    }
+    
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 80px);
+      gap: 15px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    
+    .key {
+      background-color: #f8bbd0;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      font-weight: bold;
+      padding: 20px;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      color: #880e4f;
+    }
+    
+    .key:hover {
+      background-color: #f48fb1;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .key:active {
+      transform: translateY(1px);
+    }
+    
+    .input-display {
+      font-size: 28px;
+      margin-top: 20px;
+      letter-spacing: 12px;
+      color: #880e4f;
+      font-weight: bold;
+      padding: 10px 20px;
+      background-color: rgba(255, 255, 255, 0.7);
+      border-radius: 10px;
+      min-width: 200px;
+    }
+    
+    .notepad {
+      background-color: #fff0f6;
+      border: 3px solid #f8bbd0;
+      padding: 30px;
+      border-radius: 20px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      font-family: 'Comic Sans MS', cursive, sans-serif;
+      line-height: 1.6;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 10;
+    }
+    
+    .notepad h3 {
+      margin-top: 0;
+      color: #880e4f;
+      font-size: 28px;
+    }
+    
+    .notepad p {
+      color: #555;
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+    
+    .birthday-title {
+      font-size: 36px;
+      color: #880e4f;
+      margin-bottom: 30px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+    }
+    
+    .balloon {
+      position: absolute;
+      width: 40px;
+      height: 50px;
+      background-color: #f48fb1;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    
+    .balloon::before {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 15px;
+      background-color: #f48fb1;
+    }
+    
+    .balloon:nth-child(2n) {
+      background-color: #f8bbd0;
+    }
+    
+    .balloon:nth-child(3n) {
+      background-color: #e91e63;
+    }
+    
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: #f44336;
+      border-radius: 50%;
+      z-index: 1000;
+      opacity: 0;
+    }
+    
+    .confetti:nth-child(2n) {
+      background-color: #e91e63;
+    }
+    
+    .confetti:nth-child(3n) {
+      background-color: #9c27b0;
+    }
+    
+    .confetti:nth-child(4n) {
+      background-color: #2196f3;
+    }
+    
+    .confetti:nth-child(5n) {
+      background-color: #4caf50;
+    }
+  </style>
+</head>
+<body>
+  <!-- Pantalla de contraseña -->
+  <div id="passwordScreen" class="screen password-screen active">
+    <div class="keypad-container">
+      <h2 class="birthday-title">🎂 Feliz Cumpleaños 🎉</h2>
+      <h3>🔒 Introduce la contraseña</h3>
+      <div class="input-display" id="inputDisplay">••••</div>
+      <div class="keypad">
+        <button class="key" onclick="enterDigit('1')">1</button>
+        <button class="key" onclick="enterDigit('2')">2</button>
+        <button class="key" onclick="enterDigit('3')">3</button>
+        <button class="key" onclick="enterDigit('4')">4</button>
+        <button class="key" onclick="enterDigit('5')">5</button>
+        <button class="key" onclick="enterDigit('6')">6</button>
+        <button class="key" onclick="enterDigit('7')">7</button>
+        <button class="key" onclick="enterDigit('8')">8</button>
+        <button class="key" onclick="enterDigit('9')">9</button>
+        <div></div>
+        <button class="key" onclick="enterDigit('0')">0</button>
+        <div></div>
+      </div>
+      <p style="margin-top: 20px; color: #880e4f;">Pista: Es un año especial</p>
+    </div>
+  </div>
+  
+  <!-- Pantalla del mensaje -->
+  <div id="notepadScreen" class="screen">
+    <div class="notepad">
+      <h3>💌 ¡Feliz Cumpleaños! 💝</h3>
+      <p>
+        Que la vida les regale muchos momentos bonitos, nuevas oportunidades y razones para sonreír cada día.
+      </p>
+      <p>
+        Merecen todo lo bueno del mundo 🌷
+      </p>
+      <p>
+        Espero que este nuevo año de vida les traiga tantas bendiciones como las que ustedes me han dado.
+        Que cada día esté lleno de momentos felices, de sueños cumplidos y de mucho amor.
+      </p>
+      <div style="margin-top: 20px; font-size: 24px;">🎁 🎈 🎉</div>
+    </div>
+  </div>
+
+  <script>
+    const correctPassword = '2026';
+    let input = '';
+    
+    function enterDigit(digit) {
+      if (input.length < 4) {
+        input += digit;
+      }
+      const display = document.getElementById('inputDisplay');
+      display.textContent = input.padEnd(4, '•');
+      
+      if (input.length === 4) {
+        if (input === correctPassword) {
+          // Crear confeti
+          createConfetti();
+          
+          // Cambiar a la pantalla del mensaje después de un breve retraso
+          setTimeout(() => {
+            document.getElementById('passwordScreen').classList.remove('active');
+            document.getElementById('notepadScreen').classList.add('active');
+          }, 2000);
+        } else {
+          alert('Contraseña incorrecta, intenta de nuevo');
+          input = '';
+          display.textContent = '••••';
+        }
+      }
+    }
+    
+    function createConfetti() {
+      const confettiCount = 150;
+      const container = document.body;
+      
+      for (let i = 0; i < confettiCount; i++) {
+        const confetti = document.createElement('div');
+        confetti.className = 'confetti';
+        
+        // Posición inicial aleatoria
+        const startX = Math.random() * window.innerWidth;
+        const startY = -20;
+        
+        // Configuración de animación
+        const duration = Math.random() * 3 + 2; // 2-5 segundos
+        const delay = Math.random() * 2;
+        
+        confetti.style.left = `${startX}px`;
+        confetti.style.top = `${startY}px`;
+        confetti.style.opacity = '1';
+        
+        // Aplicar animación
+        confetti.style.animation = `fall ${duration}s ease-in ${delay}s forwards`;
+        
+        container.appendChild(confetti);
+        
+        // Eliminar confeti después de que termine la animación
+        setTimeout(() => {
+          confetti.remove();
+        }, (duration + delay) * 1000);
+      }
+      
+      // Añadir estilos de animación
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes fall {
+          0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+          }
+          100% {
+            transform: translateY(${window.innerHeight}px) rotate(360deg);
+            opacity: 0;
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    
+    // Crear globos decorativos
+    function createBalloons() {
+      const balloonCount = 15;
+      const container = document.body;
+      
+      for (let i = 0; i < balloonCount; i++) {
+        const balloon = document.createElement('div');
+        balloon.className = 'balloon';
+        
+        // Posición aleatoria
+        const left = Math.random() * 100;
+        const top = Math.random() * 100;
+        
+        balloon.style.left = `${left}%`;
+        balloon.style.top = `${top}%`;
+        
+        // Animación de flotación
+        const duration = Math.random() * 10 + 10; // 10-20 segundos
+        balloon.style.animation = `float ${duration}s ease-in-out infinite`;
+        
+        container.appendChild(balloon);
+      }
+      
+      // Añadir estilos de animación para globos
+      const style = document.createElement('style');
+      style.textContent = `
+        @keyframes float {
+          0%, 100% {
+            transform: translateY(0) translateX(0);
+          }
+          25% {
+            transform: translateY(-20px) translateX(10px);
+          }
+          50% {
+            transform: translateY(-40px) translateX(-10px);
+          }
+          75% {
+            transform: translateY(-20px) translateX(5px);
+          }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+    
+    // Inicializar globos cuando se carga la página
+    window.addEventListener('load', createBalloons);
+  </script>
+</body>
+</html>
